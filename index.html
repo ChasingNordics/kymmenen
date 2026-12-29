@@ -4,8 +4,8 @@
 <meta name="claude:search" content="Suomenkielinen tietovisaseurapeli 2–8 pelaajalle tai joukkueelle yhdellä laitteella. Jokaisessa kysymyksessä on kymmenen luukkua: nosta yksi, ja alta paljastuu vastaus pelaajan värillä. Passaa ajoissa tai menetä kierroksen pisteet. Pelkistetty vaalea käyttöliittymä, sopii puhelimelle. Vaalea ja tumma teema, ja omalla verkkosivulla kaverit voivat liittyä omilla puhelimillaan. Trivia party game, quiz, seurapeli, tietopeli.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap">
 <style>
-:root{--bg:#fff;--up:#efefec;--mute:#5c5c62;--ink:#131315;--fg:#131315;--btn:#131315;--btnt:#fff;--lu:#cbcbc6;--shown:#dcdcd7;--hov:#e3e3df}
-:root.dark{--bg:#131315;--up:#232326;--mute:#b4b4ba;--fg:#fff;--btn:#fff;--btnt:#131315;--lu:#0a0a0b;--shown:#3a3a3e;--hov:#323236}
+:root{--bg:#fff;--up:#efefec;--mute:#5c5c62;--ink:#131315;--fg:#131315;--btn:#131315;--btnt:#fff;--sel:#131315;--selt:#fff;--lu:#cbcbc6;--shown:#dcdcd7;--hov:#e3e3df}
+:root.dark{--bg:#1e1c1b;--up:#2c2927;--mute:#aea69d;--fg:#e4ddd4;--btn:#c8b28f;--btnt:#1e1c1b;--sel:#5a5047;--selt:#f0e9df;--lu:#151312;--shown:#3d3935;--hov:#383431}
 .dark body{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -18,14 +18,14 @@ button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .tx{background:none;color:inherit;padding:0 10px}.tx:disabled{opacity:.35}
 #start,#end{max-width:480px;margin:auto;padding:36px 20px 24px}
-#start h1,#end h1{font-size:38px}#start>p{color:var(--mute);margin-top:8px}
+#end h1{font-size:27px}#start>p{color:var(--mute);margin-top:8px}
 #start h2{font-size:18px;margin:28px 0 10px}
 .nm{display:flex;align-items:center;background:var(--up);border-radius:8px;margin-bottom:6px;padding-left:14px}
 .nm i,.pl i,ol i{width:12px;height:12px;border-radius:50%;flex:none}
 .nm input{flex:1;border:0;background:none;height:50px;padding:0 12px;border-radius:8px}.nm input::placeholder{color:var(--mute)}
 .nm button{background:none;color:var(--mute);width:48px;padding:0}
 #add{padding:0 14px}
-.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{min-height:44px;padding:0 16px;font-size:15px;background:var(--up);color:var(--fg)}.ch button[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{min-height:44px;padding:0 16px;font-size:15px;background:var(--up);color:var(--fg)}.ch button[aria-pressed=true]{background:var(--sel);color:var(--selt)}
 #go{position:sticky;bottom:0;display:grid;gap:4px;margin-top:22px;padding:12px 0;background:var(--bg)}#play{min-height:54px;font-size:17px}
 summary{cursor:pointer;padding:12px 0;font-weight:700}#start li{margin-bottom:8px;color:var(--mute)}ul{padding-left:20px}
 #game{height:100%;max-width:920px;margin:auto;padding:6px 12px 10px;display:flex;flex-direction:column;gap:10px}
@@ -33,7 +33,7 @@ header{display:flex;align-items:center;justify-content:space-between;color:var(-
 #ps{display:flex;gap:6px;overflow-x:auto;flex:none;scrollbar-width:none}#ps::-webkit-scrollbar{display:none}
 .pl{display:flex;align-items:center;gap:7px;flex:1 0 auto;justify-content:center;background:var(--up);border-radius:99px;padding:7px 13px;font-size:15px;white-space:nowrap}
 .pl i{background:var(--c)}.pl.on{background:var(--c);color:var(--ink)}.pl.on i{display:none}.pl.off{color:var(--mute)}.pl small{font-size:13px}.pl small:empty{display:none}
-#q{padding:4px 4px 2px}#q h2{font-size:clamp(23px,3.6vw,34px)}#q p{color:var(--mute);font-size:15px;margin-top:4px}
+#q{padding:4px 4px 2px}#q h2{font-size:clamp(19px,2.6vw,26px)}#q p{color:var(--mute);font-size:15px;margin-top:4px}
 #pile{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(100px,190px);align-content:start;gap:10px}
 .lu{position:relative;min-height:0;padding:0;border-radius:8px;background:var(--lu);color:var(--ink);line-height:1.18;font-size:16px;perspective:600px;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}.lu.sh{background:var(--shown);color:var(--fg)}
 .in{display:grid;gap:2px;padding:6px 8px;place-items:center}.in>span{font-size:14px;font-weight:500}.in b{font-weight:800;min-height:24px}.in small{font-size:13px}
@@ -50,17 +50,24 @@ header{display:flex;align-items:center;justify-content:space-between;color:var(-
 .f{width:100%;height:50px;border:0;border-radius:8px;background:var(--up);padding:0 14px;color:var(--fg)}.f::placeholder{color:var(--mute)}
 .jo{display:flex;gap:8px;margin-top:8px}.jo .f{text-transform:uppercase}.jo .f::placeholder{text-transform:none}.jo button{flex:none;min-height:50px}
 .err{color:#c22f1d;font-weight:700}.dark .err{color:#ff8a7a}.err:empty{display:none}.note{color:var(--mute);margin-top:10px}
-#lobby{max-width:480px;margin:auto;padding:28px 20px 24px}#code{font-size:52px;font-weight:800;letter-spacing:.12em;line-height:1.1}#lobby h2{font-size:18px;margin:22px 0 10px}
+#lobby{max-width:480px;margin:auto;padding:28px 20px 24px}#code{font-size:38px;font-weight:800;letter-spacing:.12em;line-height:1.1}#lobby h2{font-size:18px;margin:22px 0 10px}
 #qr{width:190px;background:#fff;border-radius:10px;padding:10px;margin:16px 0}#qr:empty{display:none}#qr svg{display:block;width:100%;height:auto}
 .nm span{flex:1;padding:13px 12px}.nm small{color:var(--mute);padding-right:14px}
 #end{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 ol{list-style:none;padding:0;margin:24px 0!important}ol li{display:flex;align-items:center;gap:12px;background:var(--up);border-radius:8px;padding:14px;margin-bottom:6px;font-weight:700}ol li span:last-child{margin-left:auto}
 #end .row{display:grid;gap:8px}
-@media(max-width:620px){#pile{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(56px,1fr);align-content:stretch;gap:6px}.lu{font-size:14.5px}.in{padding:3px 6px;gap:0}.in>span{font-size:13px}.lid{padding:4px 8px}#game{gap:7px}#q{padding-top:0}#q h2{font-size:21px}#q p{font-size:14px;margin-top:2px}header button{min-height:44px}}
+#start{padding:20px 20px 12px}#start h1{font-size:clamp(18px,4.9vw,22px);white-space:nowrap}#start>p{font-size:15px;margin-top:4px}#start h2{font-size:15px;margin:16px 0 7px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}#teema{flex:none;flex-wrap:nowrap;gap:0;background:var(--up);border-radius:99px}#start #teema button{padding:0 10px;font-size:13px}
+#start .ch{gap:7px}#start .ch button{min-height:36px;padding:0 13px;font-size:14px}
+#names{display:grid;grid-template-columns:1fr 1fr;gap:6px}#names .nm{margin:0;padding-left:11px}#names .nm i{width:10px;height:10px}#names input{height:40px;padding:0 4px 0 8px}#names button{min-height:40px;width:34px;flex:none}
+#add{min-height:38px;padding:0 4px;font-size:14px}#start .f{height:42px}#start .jo button{min-height:42px;padding:0 18px;font-size:15px}
+#start summary{padding:8px 0;font-size:15px}#start details{margin-top:10px}#go{margin-top:6px;padding:8px 0}#play{min-height:46px;font-size:16px}
+@media(max-width:620px){#pile{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(56px,1fr);align-content:stretch;gap:6px}.lu{font-size:14.5px}.in{padding:3px 6px;gap:0}.in>span{font-size:13px}.lid{padding:4px 8px}#game{gap:7px}#q{padding-top:0}#q h2{font-size:18px}#q p{font-size:14px;margin-top:2px}header button{min-height:44px}}
+@media(max-width:365px){#start h1{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.up .lid{animation-duration:.01s}}
 </style></head><body><main>
-<section id="start"><div id="teema" class="ch" role="group" aria-label="Ulkoasu" style="margin-bottom:22px"></div><h1>Kymmenen luukkua</h1><p>Nosta luukku. Passaa ennen kuin onni kääntyy.</p>
-<div id="mode" class="ch" role="group" aria-label="Pelitapa" style="margin-top:22px"></div>
+<section id="start"><div class="top"><h1>Kymmenen luukkua</h1><div id="teema" class="ch" role="group" aria-label="Ulkoasu"></div></div><p>Nosta luukku. Passaa ennen kuin onni kääntyy.</p>
+<div id="mode" class="ch" role="group" aria-label="Pelitapa" style="margin-top:14px"></div>
 <div id="one"><h2>Pelaajat tai joukkueet</h2><div id="names"></div><button id="add" class="tx">+ Lisää</button></div>
 <div id="many" hidden><h2><label for="me">Oma nimesi</label></h2><input id="me" class="f" maxlength="14" autocomplete="off" placeholder="Nimi">
 <h2><label for="jc">Liity kaverin peliin</label></h2><div class="jo"><input id="jc" class="f" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="Koodi, 5 merkkiä"><button id="join">Liity</button></div><p id="err" class="err note" role="alert"></p><p id="nonet" class="note" hidden>Yhteispeli eri puhelimilla toimii, kun peli on omalla verkkosivullasi. Täällä voitte pelata yhdellä laitteella.</p></div>
