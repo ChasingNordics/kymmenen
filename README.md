@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="" width="72">
+
 # Tieto10
 
 Suomenkielinen tietovisaseurapeli 2–8 pelaajalle tai joukkueelle. Nosta luukku, katso osuitko oikeaan ja passaa ajoissa.
