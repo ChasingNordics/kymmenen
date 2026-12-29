@@ -59,27 +59,29 @@ ol{list-style:none;padding:0;margin:24px 0!important}ol li{display:flex;align-it
 #end .row{display:grid;gap:8px}
 #start{padding:20px 20px 12px}#start h1{font-size:clamp(18px,4.9vw,22px);white-space:nowrap}#start h1{display:flex;align-items:center;gap:10px}#start h1 img{display:block;flex:none}#start>p{font-size:15px;margin-top:4px}#start h2{font-size:15px;margin:16px 0 7px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}#teema{flex:none;flex-wrap:nowrap;gap:0;background:var(--up);border-radius:99px}#start #teema button{padding:0 10px;font-size:13px}
-#start .ch{gap:7px}#start .ch button{min-height:36px;padding:0 13px;font-size:14px}
+#start .ch{gap:7px}#start #mode{flex-wrap:nowrap;gap:0;margin-top:14px;background:var(--up);border-radius:99px}#start #mode button{flex:1 1 auto;padding:0 8px;min-height:40px;white-space:nowrap}#pal{width:100%;margin-top:14px}#start .note{font-size:14px;margin-top:7px}#jc{text-transform:uppercase}#jc::placeholder{text-transform:none}#start .ch button{min-height:36px;padding:0 13px;font-size:14px}
 #names{display:grid;grid-template-columns:1fr 1fr;gap:6px}#names .nm{margin:0;padding-left:11px}#names .nm i{width:10px;height:10px}#names input{height:40px;padding:0 4px 0 8px}#names button{min-height:40px;width:34px;flex:none}
 #add{min-height:38px;padding:0 4px;font-size:14px}#start .f{height:42px}#start .jo button{min-height:42px;padding:0 18px;font-size:15px}
 #start summary{padding:8px 0;font-size:15px}#start details{margin-top:10px}#go{margin-top:6px;padding:8px 0}#play{min-height:46px;font-size:16px}
 @media(max-width:620px){#pile{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(56px,1fr);align-content:stretch;gap:6px}.lu{font-size:14.5px}.in{padding:3px 6px;gap:0}.in>span{font-size:13px}.lid{padding:4px 8px}#game{gap:7px}#q{padding-top:0}#q h2{font-size:18px}#q p{font-size:14px;margin-top:2px}header button{min-height:44px}}
-@media(max-width:365px){#start h1{white-space:normal}}
+@media(max-width:365px){#start #mode button{font-size:13px;padding:0 6px}#start h1{white-space:normal}}
 @media(max-width:620px) and (max-height:640px){#game{gap:4px;padding:2px 8px 6px}header{font-size:13px}header button{min-height:36px;font-size:14px}.pl{padding:3px 10px;font-size:14px}#q{padding:0 3px}#q h2{font-size:16.5px;line-height:1.1}#q p{font-size:12.5px;margin-top:0;line-height:1.25}
 #pile{gap:4px;grid-auto-rows:minmax(44px,1fr)}.lu{font-size:13.5px;line-height:1.12}.lid{padding:2px 6px}.in{padding:2px 5px}.in>span{font-size:12px}.in b{min-height:18px}.in small{font-size:12px}.in .bd{width:18px;height:18px}.in .bd svg{width:12px;height:12px}
 #bar{min-height:50px;padding:4px 6px 4px 12px;bottom:6px;box-shadow:0 0 0 6px var(--bg)}#bar div b{font-size:15px}#bar div span{font-size:12.5px}#bar button{min-height:42px;padding:0 16px;font-size:15px}#bar .tx{font-size:13px;padding:0 4px}#bar .rd{padding:0;width:50px}.rd .bd{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.up .lid{animation-duration:.01s}}
 </style></head><body><main>
 <section id="start"><div class="top"><h1><img src="logo.svg" alt="" width="40" height="40">Tieto10</h1><div id="teema" class="ch" role="group" aria-label="Ulkoasu"></div></div><p>Nosta luukku. Passaa ennen kuin onni kääntyy.</p>
-<div id="mode" class="ch" role="group" aria-label="Pelitapa" style="margin-top:14px"></div>
+<button id="pal" hidden></button>
+<div id="mode" class="ch" role="group" aria-label="Miten pelataan"></div><p id="tapa" class="note"></p>
 <div id="one"><h2>Pelaajat tai joukkueet</h2><div id="names"></div><button id="add" class="tx">+ Lisää</button></div>
 <div id="many" hidden><h2><label for="me">Oma nimesi</label></h2><input id="me" class="f" maxlength="14" autocomplete="off" placeholder="Nimi">
-<h2><label for="jc">Liity kaverin peliin</label></h2><div class="jo"><input id="jc" class="f" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="Koodi, 5 merkkiä"><button id="join">Liity</button></div><p id="err" class="err note" role="alert"></p><p id="nonet" class="note" hidden>Yhteispeli eri puhelimilla toimii, kun peli on omalla verkkosivullasi. Täällä voitte pelata yhdellä laitteella.</p></div>
+<h2><label for="jc" id="jl"></label></h2><input id="jc" class="f" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="jh"><p id="jh" class="note"></p><p id="nonet" class="note" hidden>Yhteispeli eri puhelimilla toimii, kun peli on omalla verkkosivullasi. Täällä voitte pelata yhdellä laitteella.</p></div>
+<p id="err" class="err note" role="alert"></p>
 <div id="opts">
 <h2>Tavoite</h2><div id="goal" class="ch"></div>
 <h2>Aiheet</h2><div id="th" class="ch"></div>
 </div>
-<details><summary>Näin pelataan</summary><ul><li>Vuorollasi nostat yhden luukun tai passaat.</li><li>Eri puhelimilla pelatessa jokainen nostaa omalla puhelimellaan, ja vuoro näkyy kaikilla.</li><li>Joskus vain osa luukuista on oikein. Nosta sellainen, jonka uskot oikeaksi.</li><li>Muulloin sano vastaus ääneen ennen nostoa. Muut merkitsevät, menikö se oikein.</li><li>Oikeasta saat pisteen. Väärästä menetät kierroksen pisteet ja putoat kierrokselta. Passaamalla pidät pisteesi.</li><li>Kierros päättyy, kun kaikki ovat passanneet tai pudonneet, tai oikeat luukut loppuvat.</li><li>Kun joku saavuttaa tavoitteen, eniten pisteitä kerännyt voittaa kierroksen päätteeksi.</li></ul></details>
+<details><summary>Näin pelataan</summary><ul><li>Vuorollasi nostat yhden luukun tai passaat.</li><li>Eri puhelimilla pelatessa jokainen nostaa omalla puhelimellaan, ja vuoro näkyy kaikilla.</li><li>Joskus vain osa luukuista on oikein. Nosta sellainen, jonka uskot oikeaksi.</li><li>Muulloin sano vastaus ääneen ennen nostoa. Muut merkitsevät, menikö se oikein.</li><li>Oikeasta saat pisteen. Väärästä menetät kierroksen pisteet ja putoat kierrokselta. Passaamalla pidät pisteesi.</li><li>Kierros päättyy, kun kaikki ovat passanneet tai pudonneet, tai oikeat luukut loppuvat.</li><li>Jos poistut vahingossa, paina Palaa peliin tai liity uudelleen samalla koodilla ja nimellä. Pisteesi säilyvät. Pelin luojan puhelimen pitää olla mukana.</li><li>Kun joku saavuttaa tavoitteen, eniten pisteitä kerännyt voittaa kierroksen päätteeksi.</li></ul></details>
 <div id="go"><button id="play">Aloita peli</button><button id="cont" class="tx" hidden>Jatka kesken jäänyttä</button></div></section>
 <section id="lobby" hidden></section>
 <section id="game" hidden><header><button id="quit" class="tx">Lopeta</button><span id="meta"></span><button id="undo" class="tx">Kumoa</button></header>
@@ -97,7 +99,7 @@ const ICON=ok=>`<span class="bd ${ok?'ok':'no'}"><svg viewBox="0 0 40 40" role="
 let th=load('kl-th',Object.keys(AIHEET)).filter(t=>AIHEET[t]);if(!th.length)th=Object.keys(AIHEET);
 let goal=load('kl-goal',30);
 let names=load('lk-names',['Aino','Eetu','Helmi']),used=load('lk-used',[]),S=null,hist=[],fresh=null;
-let theme=load('kl-teema','vaalea'),mode=load('kl-tapa','yksi'),nh=0;
+let theme=load('kl-teema','vaalea'),mode=load('kl-tapa','yksi'),nh=0;if(!['yksi','luo','liity'].includes(mode))mode='luo';
 
 const card=()=>KYSYMYKSET.find(c=>c.id==S.card);
 const label=i=>card().t=='o'?card().a[i].split('|')[0]:card().a[i][0];
@@ -132,18 +134,20 @@ function act(a,i){if(N?.role=='guest')N.conn?.open&&N.conn.send({k:'a',a,i,q:S.s
 
 /* Yhteispeli: luojan puhelin pitää pelin tilan, muut lähettävät sille siirtonsa (PeerJS, WebRTC). */
 let N=null;const PRE='kymmenenluukkua-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',inClaude=!!self.claude;
+const norm=s=>String(s??'').toUpperCase().replace(/[^A-Z0-9ÅÄÖ]/g,'').slice(0,12),pid=c=>PRE+c.replace(/[ÅÄ]/g,'A').replace(/Ö/g,'O');
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint32Array(5)),x=>ABC[x%ABC.length]).join('');
 const ses=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch{return null}};
-const token=ses('kl-token')||newCode()+newCode()+newCode();ses('kl-token',token);
+const paluu=()=>{const r=load('kl-paluu',null);return r&&r.code&&Date.now()-r.t<864e5?r:null},talleta=r=>save('kl-paluu',r&&{...r,token,t:Date.now()});
+let token=ses('kl-token')||newCode()+newCode()+newCode();ses('kl-token',token);
 const libs={},lib=u=>libs[u]??=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{delete libs[u];no()};document.head.append(e)});
 const PEER='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',QR='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
 const err=m=>{$('err').textContent=m||''};
 const clean=n=>String(n??'').replace(/\s+/g,' ').trim().slice(0,14);
-const link=()=>location.href.split('#')[0]+'#'+N.code;
+const link=()=>location.href.split('#')[0]+'#'+encodeURIComponent(N.code);
 let lock;const awake=async()=>{try{if(N&&document.visibilityState=='visible')lock=await navigator.wakeLock?.request('screen')}catch{}};
 document.addEventListener('visibilitychange',awake);
 
-function cast(){N.on=N.seats.map((s,i)=>!i||!!s.conn);ses('kl-room',{role:'host',code:N.code,seats:N.seats.map(({n,token})=>({n,token})),S,hist});
+function cast(){N.on=N.seats.map((s,i)=>!i||!!s.conn);const r={role:'host',code:N.code,seats:N.seats.map(({n,token})=>({n,token})),S,hist};ses('kl-room',r);if(!N.own)talleta(r);
  N.seats.forEach((s,i)=>{if(s.conn?.open)s.conn.send({k:'s',S,fresh,h:hist.length,on:N.on,names:N.seats.map(s=>s.n),you:i,goal})})}
 function seat(c,d){let i=N.seats.findIndex(s=>s.token===d.token&&d.token),n=clean(d.n)||'Pelaaja '+(N.seats.length+1);
  if(i==0)return;
@@ -153,34 +157,37 @@ function seat(c,d){let i=N.seats.findIndex(s=>s.token===d.token&&d.token),n=clea
   i=N.seats.push({n})-1;if(S){S.ps.push({n,score:0,pot:0,st:'pass'});hist=[]}}
  const s=N.seats[i];if(s.conn&&s.conn!=c)s.conn.close();s.token=String(d.token);s.conn=c;s.t=Date.now();render()}
 function drop(c){const s=N?.seats?.find(s=>s.conn==c);if(s){s.conn=null;render()}}
-async function host(r){err();try{await lib(PEER)}catch{return err('Yhteyspalveluun ei saatu yhteyttä. Tarkista netti.')}
- const n=clean($('me').value)||'Pelaaja 1';N={role:'host',code:r?.code||newCode(),me:0,on:[true],seats:r?r.seats:[{n,token}],up:false};S=r?.S||null;hist=r?.hist||[];
+async function host(r){err();const own=r?'':norm($('jc').value);if(own&&own.length<4)return err('Koodissa pitää olla vähintään neljä kirjainta tai numeroa.');
+ $('play').disabled=true;try{await lib(PEER)}catch{$('play').disabled=false;return err('Yhteyspalveluun ei saatu yhteyttä. Tarkista netti.')}
+ const n=clean($('me').value)||'Pelaaja 1';N={role:'host',code:r?.code||own||newCode(),own:!!own,me:0,on:[true],seats:r?r.seats:[{n,token}],keep:!!(r||own),up:false};S=r?.S||null;hist=r?.hist||[];
  openHost();render();awake()}
-function openHost(){const me=N,p=me.peer=new Peer(PRE+me.code);
- p.on('open',()=>{me.up=true;if(N==me)render()});
+function openHost(){const me=N,p=me.peer=new Peer(pid(me.code));
+ p.on('open',()=>{me.up=true;me.own=false;me.busy=0;if(N==me)render()});
  p.on('connection',c=>{c.on('data',d=>{if(N!=me||!d)return;const i=me.seats.findIndex(s=>s.conn==c);
    if(d.k=='j')seat(c,d);else if(i>0){me.seats[i].t=Date.now();if(d.k=='p')c.send({k:'p'});else if(d.k=='a'&&S&&d.q===S.seq)play(d.a,d.i,i)}});
   c.on('close',()=>N==me&&drop(c));c.on('error',()=>N==me&&drop(c))});
  p.on('disconnected',()=>{me.up=false;setTimeout(()=>{if(N==me&&me.peer==p&&!p.destroyed)p.reconnect()},2000)});
- p.on('error',e=>{if(N!=me)return;if(e.type=='unavailable-id'){p.destroy();if(!S&&me.seats.length<2)me.code=newCode();setTimeout(()=>{if(N==me)openHost()},S?4000:300);render()}
+ p.on('error',e=>{if(N!=me)return;if(e.type=='unavailable-id'){p.destroy();if(me.own)return leave(`Koodi ${me.code} on jo käytössä. Keksi toinen koodi.`);if(!S&&me.seats.length<2&&!me.keep)me.code=newCode();if(me.keep&&(me.busy=(me.busy||0)+1)>8)return leave(`Koodi ${me.code} on nyt toisen pelin käytössä.`);setTimeout(()=>{if(N==me)openHost()},me.keep||S?3000:300);render()}
   else if(p.destroyed)setTimeout(()=>{if(N==me&&me.peer==p)openHost()},3000)})}
-async function join(code,n){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!=5)return err('Koodissa on viisi merkkiä.');
- err('');$('join').disabled=true;try{await lib(PEER)}catch{$('join').disabled=false;return err('Yhteyspalveluun ei saatu yhteyttä. Tarkista netti.')}
+async function join(code,n){code=norm(code);if(code.length<4)return err('Kirjoita pelin koodi. Siinä on vähintään neljä merkkiä.');
+ const r=paluu();n=clean(n);if(r?.code==code){if(r.role=='host')return palaa();if(!n||n.toLowerCase()==r.name.toLowerCase()){n=r.name;token=r.token;ses('kl-token',token)}}
+ err('');$('play').disabled=true;try{await lib(PEER)}catch{$('play').disabled=false;return err('Yhteyspalveluun ei saatu yhteyttä. Tarkista netti.')}
  N={role:'guest',code,name:clean(n),me:-1,on:[],names:[],seen:false,t:Date.now()};S=null;ses('kl-room',{role:'guest',code,name:N.name});dial();render();awake()}
+function palaa(){const r=paluu();if(!r)return render();token=r.token;ses('kl-token',token);r.role=='host'?host(r):join(r.code,r.name)}
 function dial(){const me=N;me.peer?.destroy();me.up=false;me.t=Date.now();const p=me.peer=new Peer();
- p.on('open',()=>{if(N!=me||me.peer!=p)return;const c=me.conn=p.connect(PRE+me.code,{reliable:true});
+ p.on('open',()=>{if(N!=me||me.peer!=p)return;const c=me.conn=p.connect(pid(me.code),{reliable:true});
   c.on('open',()=>c.send({k:'j',n:me.name,token}));
   c.on('data',d=>{if(N!=me||me.conn!=c||!d)return;me.t=Date.now();
-   if(d.k=='no')return leave(String(d.m));if(d.k=='bye')return leave('Pelin luoja lopetti pelin.');
-   if(d.k=='s'){me.up=me.seen=true;me.me=d.you|0;me.on=[].concat(d.on||[]).map(Boolean);me.names=[].concat(d.names||[]).map(clean);S=safe(d.S);fresh=Number.isInteger(d.fresh)?d.fresh:null;nh=d.h|0;render()}})});
- p.on('error',e=>{if(N==me&&me.peer==p&&e.type=='peer-unavailable'&&!me.seen)leave('Peliä ei löytynyt. Tarkista koodi.')})}
+   if(d.k=='no'){talleta(null);return leave(String(d.m))}if(d.k=='bye')return leave('Pelin luoja poistui. Voit palata peliin, kun luoja jatkaa sitä.');
+   if(d.k=='s'){me.up=me.seen=true;me.me=d.you|0;me.on=[].concat(d.on||[]).map(Boolean);me.names=[].concat(d.names||[]).map(clean);S=safe(d.S);fresh=Number.isInteger(d.fresh)?d.fresh:null;nh=d.h|0;me.name=me.names[me.me]||me.name;ses('kl-room',{role:'guest',code:me.code,name:me.name});talleta({role:'guest',code:me.code,name:me.name});render()}})});
+ p.on('error',e=>{if(N==me&&me.peer==p&&e.type=='peer-unavailable'&&!me.seen)leave(`Peliä koodilla ${me.code} ei löytynyt. Tarkista koodi ja että peli on auki luojan puhelimella.`)})}
 // Toiselta laitteelta tullut tila: vain tunnetut kentät oikean tyyppisinä.
 function safe(s){if(!s||!KYSYMYKSET.some(c=>c.id===s.card)||!Array.isArray(s.ps)||!s.ps.length)return null;
  const map=(o,f)=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>/^\d$/.test(k)).map(([k,v])=>[k,f(v)]));
  return {v:s.v=='end'?'end':'game',goal:s.goal|0,round:s.round|0,seq:s.seq|0,card:s.card,over:!!s.over,turn:Math.min(s.turn|0,s.ps.length-1),start:s.start|0,msg:String(s.msg||''),open:s.open==null?null:s.open|0,
   ps:s.ps.slice(0,8).map(p=>({n:clean(p.n),score:p.score|0,pot:p.pot|0,st:['in','pass','out'].includes(p.st)?p.st:'pass'})),ord:[].concat(s.ord).map(i=>(i|0)%10),opened:map(s.opened,Boolean),by:map(s.by,v=>v|0)}}
-function leave(m){const me=N;N=null;S=null;hist=[];ses('kl-room',null);if(me){me.seats?.forEach(s=>s.conn?.open&&s.conn.send({k:'bye'}));setTimeout(()=>me.peer?.destroy(),400)}
- lock?.release?.().catch(()=>{});if(location.hash)history.replaceState(null,'',location.pathname+location.search);$('join').disabled=false;render();err(m)}
+function leave(m){const me=N;if(S?.v=='end')talleta(null);N=null;S=null;hist=[];ses('kl-room',null);if(me){me.seats?.forEach(s=>s.conn?.open&&s.conn.send({k:'bye'}));setTimeout(()=>me.peer?.destroy(),400)}
+ lock?.release?.().catch(()=>{});if(location.hash)history.replaceState(null,'',location.pathname+location.search);render();err(m)}
 setInterval(()=>{const now=Date.now();if(!N)return;
  if(N.role=='host'){for(const s of N.seats)if(s.conn&&now-s.t>14000){const c=s.conn;drop(c);c.close()}}
  else{if(N.conn?.open)N.conn.send({k:'p'});if(now-N.t>14000){const w=N.up;if(!N.seen&&(N.tries=(N.tries||0)+1)>2)return leave('Yhteys ei auennut. Kokeile samaa wifiä tai yritä uudelleen.');dial();if(w)render()}}},4000);
@@ -189,15 +196,17 @@ setInterval(()=>{const now=Date.now();if(!N)return;
 const seg=(id,k,o,v)=>{$(id).innerHTML=o.map(([x,l])=>`<button data-${k}="${x}" aria-pressed="${v==x}">${l}</button>`).join('')};
 function paint(){document.documentElement.classList.toggle('dark',theme=='tumma')}
 function lobby(){const H=N.role=='host',list=H?N.seats.map(s=>s.n):N.names;
- $('lobby').innerHTML=(H||N.seen?`<p class="note">Pelin koodi</p><div id="code">${esc(N.code)}</div><div id="qr"></div><p class="note">Muut avaavat saman sivun ja kirjoittavat koodin, tai käyttävät linkkiä.</p><div class="row jo"><button data-a="copy">Kopioi linkki</button></div>`:'')
+ $('lobby').innerHTML=((H?!N.own:N.seen)?`<p class="note">Pelin koodi</p><div id="code" style="font-size:min(38px,calc((100vw - 40px)/${N.code.length*1.07}))">${esc(N.code)}</div><div id="qr"></div><p class="note">Kaverit avaavat saman sivun, valitsevat Liity peliin ja kirjoittavat koodin. Voitte myös skannata QR-koodin tai lähettää linkin.</p><div class="row jo"><button data-a="copy">Kopioi linkki</button></div>`:'')
  +`<h2>${N.up?'Pelaajat':'Yhdistetään…'}</h2>${list.map((n,i)=>`<div class="nm"><i style="background:${VARIT[i]}"></i><span>${esc(n)}</span><small>${i==N.me?'sinä':N.on[i]?'':'poissa'}</small>${H&&i?`<button data-kick="${i}" aria-label="Poista ${esc(n)}">✕</button>`:''}</div>`).join('')}
  <div id="go">${H?`<button data-a="go" ${N.on.filter(Boolean).length<2?'disabled style="opacity:.4"':''}>${N.on.filter(Boolean).length<2?'Odotetaan pelaajia':'Aloita peli'}</button>`:`<p class="note">${N.seen?esc(list[0]||'')+' aloittaa pelin, kun kaikki ovat mukana.':''}</p>`}<button class="tx" data-a="leave">Poistu</button></div>`;
  const q=$('qr');if(q)lib(QR).then(()=>{if(!q.isConnected||!N)return;const c=qrcode(0,'M');c.addData(link());c.make();q.innerHTML=c.createSvgTag({cellSize:4,margin:0,scalable:true})}).catch(()=>{})}
 function render(){if(N?.role=='host')cast();if(N?.role!='guest')nh=hist.length;
  if(!N)save('lk-game',S&&S.v=='game'?S:null);const v=N&&!S?'lobby':S?S.v:'start';for(const k of['start','lobby','game','end'])$(k).hidden=k!=v;
  if(v=='lobby')return lobby();
- if(v=='start'){const m=mode=='eri';seg('teema','th',[['vaalea','Vaalea'],['tumma','Tumma']],theme);seg('mode','m',[['yksi','Yksi laite'],['eri','Eri puhelimet']],mode);
-  $('one').hidden=m;$('many').hidden=!m;$('nonet').hidden=!inClaude;$('join').disabled=inClaude;$('play').textContent=m?'Luo uusi peli':'Aloita peli';$('play').disabled=m&&inClaude;$('play').style.opacity=m&&inClaude?.4:1;$('cont').hidden=m||!old;
+ if(v=='start'){const m=mode!='yksi',J=mode=='liity';seg('teema','th',[['vaalea','Vaalea'],['tumma','Tumma']],theme);seg('mode','m',[['yksi','Tällä laitteella'],['luo','Luo peli'],['liity','Liity peliin']],mode);
+  const r=!inClaude&&paluu();$('pal').hidden=!r;if(r)$('pal').textContent='Palaa peliin '+r.code;$('one').hidden=m;$('many').hidden=!m;$('nonet').hidden=!inClaude;$('tapa').textContent={yksi:'Kaikki pelaavat tällä laitteella, joka kiertää.',luo:'Kaverit liittyvät omilla puhelimillaan antamallasi koodilla.',liity:'Kaveri on jo luonut pelin ja antanut sinulle koodin.'}[mode];
+  $('jl').textContent=J?'Pelin koodi':'Keksi pelille koodi';$('jc').placeholder=J?'Kaverin antama koodi':'esim. MÖKKI26';$('jh').textContent=J?'':'4–12 kirjainta tai numeroa. Jos jätät tyhjäksi, peli arpoo koodin.';$('jh').hidden=J;$('opts').hidden=J;
+  $('play').textContent=J?'Liity peliin':m?'Luo peli':'Aloita peli';$('play').disabled=m&&inClaude;$('play').style.opacity=m&&inClaude?.4:1;$('cont').hidden=m||!old;
   $('names').innerHTML=names.map((n,i)=>`<div class="nm"><i style="background:${VARIT[i]}"></i><input id="n${i}" maxlength="14" placeholder="Pelaaja ${i+1}" autocomplete="off" aria-label="Pelaajan ${i+1} nimi" value="${esc(n)}"><button data-del="${i}" aria-label="Poista pelaaja ${i+1}" ${names.length<3?'hidden':''}>✕</button></div>`).join('');$('add').hidden=names.length>7;
   seg('goal','g',[[30,'30 pistettä'],[15,'15 pistettä']],goal);
   $('th').innerHTML=Object.keys(AIHEET).map(t=>`<button data-t="${t}" aria-pressed="${th.includes(t)}">${t}</button>`).join('');return}
@@ -232,14 +241,14 @@ addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;con
 $('names').oninput=e=>{names[+e.target.id.slice(1)]=e.target.value;save('lk-names',names)};
 $('add').onclick=()=>{names.push('');render();$('n'+(names.length-1)).focus()};
 $('me').value=load('kl-nimi','');$('me').oninput=()=>save('kl-nimi',$('me').value);
-$('play').onclick=()=>mode=='eri'?host():beginLocal();$('undo').onclick=()=>act('undo');
-$('join').onclick=()=>join($('jc').value,$('me').value);$('jc').onkeydown=e=>{if(e.key=='Enter')$('join').click()};
+const go=()=>mode=='yksi'?beginLocal():mode=='luo'?host():join($('jc').value,$('me').value);$('play').onclick=go;$('undo').onclick=()=>act('undo');$('pal').onclick=()=>{$('pal').disabled=true;palaa();setTimeout(()=>$('pal').disabled=false,1500)};
+$('jc').oninput=()=>err();$('me').onkeydown=$('jc').onkeydown=e=>{if(e.key=='Enter'&&!$('play').disabled)go()};
 const fix=s=>{if(!s||!KYSYMYKSET.some(c=>c.id==s.card))return null;if('rev' in s){s.open=null;delete s.rev;delete s.res;delete s.dbl}s.msg??='';return s};
 let old=fix(load('lk-game',null)),ask;
-$('quit').onclick=()=>{if(N){const b=$('quit');if(!ask){ask=setTimeout(()=>{ask=0;b.textContent='Lopeta'},3000);b.textContent=N.role=='host'?'Lopeta kaikilta?':'Poistu pelistä?';return}clearTimeout(ask);ask=0;b.textContent='Lopeta';return leave()}
+$('quit').onclick=()=>{if(N){const b=$('quit');if(!ask){ask=setTimeout(()=>{ask=0;b.textContent='Lopeta'},3000);b.textContent=N.role=='host'?'Keskeytä kaikilta?':'Poistu pelistä?';return}clearTimeout(ask);ask=0;b.textContent='Lopeta';return leave()}
  old=S;S=null;render();save('lk-game',old)};$('cont').onclick=()=>{S=old;render()};
 // Linkistä avattu peli: koodi on osoitteen lopussa.
-const fromHash=()=>{const c=location.hash.slice(1).toUpperCase();if(/^[A-Z0-9]{5}$/.test(c)&&!N&&!inClaude){mode='eri';$('jc').value=c;render()}};
+const fromHash=()=>{let c='';try{c=norm(decodeURIComponent(location.hash.slice(1)))}catch{}if(c.length>3&&!N&&!inClaude){mode='liity';$('jc').value=c;render()}};
 const boot=d=>{paint();S=fix(d&&d.S);const o=old;render();if(!S&&o)save('lk-game',o);const r=ses('kl-room');if(!S&&r&&!inClaude){r.role=='host'?host(r):join(r.code,r.name)}else if(!S)fromHash()};
 addEventListener('hashchange',fromHash);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data??{});
