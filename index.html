@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tieto10</title>
+<meta name="theme-color" content="#efefec"><title>Tieto10</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="Suomenkielinen tietovisaseurapeli 2–8 pelaajalle tai joukkueelle yhdellä laitteella. Jokaisessa kysymyksessä on kymmenen luukkua: nosta yksi, ja alta paljastuu vastaus pelaajan värillä. Passaa ajoissa tai menetä kierroksen pisteet. Pelkistetty vaalea käyttöliittymä, sopii puhelimelle. Vaalea ja tumma teema, ja omalla verkkosivulla kaverit voivat liittyä omilla puhelimillaan. Trivia party game, quiz, seurapeli, tietopeli.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap">
@@ -18,8 +18,8 @@ button{min-height:46px;border:0;border-radius:99px;padding:0 22px;font-weight:70
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .tx{background:none;color:inherit;padding:0 10px}.tx:disabled{opacity:.35}
-#start,#end{max-width:480px;margin:auto;padding:36px 20px 24px}
-#end h1{font-size:27px}#start>p{color:var(--mute);margin-top:8px}
+.w,#end{max-width:480px;margin:auto;padding:36px 20px 24px}
+#end h1{font-size:27px}
 #start h2{font-size:18px;margin:28px 0 10px}
 .nm{display:flex;align-items:center;background:var(--up);border-radius:8px;margin-bottom:6px;padding-left:14px}
 .nm i,.pl i,ol i{width:12px;height:12px;border-radius:50%;flex:none}
@@ -57,22 +57,23 @@ header{display:flex;align-items:center;justify-content:space-between;color:var(-
 #end{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 ol{list-style:none;padding:0;margin:24px 0!important}ol li{display:flex;align-items:center;gap:12px;background:var(--up);border-radius:8px;padding:14px;margin-bottom:6px;font-weight:700}ol li span:last-child{margin-left:auto}
 #end .row{display:grid;gap:8px}
-#start{padding:20px 20px 12px}#start h1{font-size:clamp(18px,4.9vw,22px);white-space:nowrap}#start h1{display:flex;align-items:center;gap:10px}#start h1 img{display:block;flex:none}#start>p{font-size:15px;margin-top:4px}#start h2{font-size:15px;margin:16px 0 7px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}#teema{flex:none;flex-wrap:nowrap;gap:0;background:var(--up);border-radius:99px}#start #teema button{padding:0 10px;font-size:13px}
-#start .ch{gap:7px}#start #mode{flex-wrap:nowrap;gap:0;margin-top:14px;background:var(--up);border-radius:99px}#start #mode button{flex:1 1 auto;padding:0 8px;min-height:40px;white-space:nowrap}#pal{width:100%;margin-top:14px}#start .note{font-size:14px;margin-top:7px}#jc{text-transform:uppercase}#jc::placeholder{text-transform:none}#start .ch button{min-height:36px;padding:0 13px;font-size:14px}
+.w{padding:14px 20px 12px}#start h1{font-size:20px;white-space:nowrap}#start h1{display:flex;align-items:center;gap:10px}#start h1 img{display:block;flex:none}#start h2{font-size:15px;margin:16px 0 7px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}#top{position:sticky;top:0;z-index:3;background:var(--up)}.top,#mode{max-width:480px;margin:auto;padding:0 20px}.top{height:52px}#teema{flex:none;width:44px;min-height:44px;padding:0;margin-right:-11px;background:none;color:var(--fg);display:grid;place-items:center}#teema svg{width:22px;height:22px}#mode{display:flex;gap:22px}#mode button{min-height:44px;padding:2px 0 0;border-radius:0;background:none;color:var(--mute);font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}#mode button[aria-pressed=true]{color:var(--fg);border-color:var(--fg)}
+#start .ch{gap:7px}#pal{width:100%;margin-bottom:12px}#start .note{font-size:14px;margin-top:7px}#start #tapa{margin-top:0}#jc{text-transform:uppercase}#jc::placeholder{text-transform:none}#start .ch button{min-height:36px;padding:0 13px;font-size:14px}
 #names{display:grid;grid-template-columns:1fr 1fr;gap:6px}#names .nm{margin:0;padding-left:11px}#names .nm i{width:10px;height:10px}#names input{height:40px;padding:0 4px 0 8px}#names button{min-height:40px;width:34px;flex:none}
 #add{min-height:38px;padding:0 4px;font-size:14px}#start .f{height:42px}#start .jo button{min-height:42px;padding:0 18px;font-size:15px}
 #start summary{padding:8px 0;font-size:15px}#start details{margin-top:10px}#go{margin-top:6px;padding:8px 0}#play{min-height:46px;font-size:16px}
 @media(max-width:620px){#pile{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(56px,1fr);align-content:stretch;gap:6px}.lu{font-size:14.5px}.in{padding:3px 6px;gap:0}.in>span{font-size:13px}.lid{padding:4px 8px}#game{gap:7px}#q{padding-top:0}#q h2{font-size:18px}#q p{font-size:14px;margin-top:2px}header button{min-height:44px}}
-@media(max-width:365px){#start #mode button{font-size:13px;padding:0 6px}#start h1{white-space:normal}}
+@media(max-width:365px){#mode{gap:18px}#mode button{font-size:14.5px}}
 @media(max-width:620px) and (max-height:640px){#game{gap:4px;padding:2px 8px 6px}header{font-size:13px}header button{min-height:36px;font-size:14px}.pl{padding:3px 10px;font-size:14px}#q{padding:0 3px}#q h2{font-size:16.5px;line-height:1.1}#q p{font-size:12.5px;margin-top:0;line-height:1.25}
 #pile{gap:4px;grid-auto-rows:minmax(44px,1fr)}.lu{font-size:13.5px;line-height:1.12}.lid{padding:2px 6px}.in{padding:2px 5px}.in>span{font-size:12px}.in b{min-height:18px}.in small{font-size:12px}.in .bd{width:18px;height:18px}.in .bd svg{width:12px;height:12px}
 #bar{min-height:50px;padding:4px 6px 4px 12px;bottom:6px;box-shadow:0 0 0 6px var(--bg)}#bar div b{font-size:15px}#bar div span{font-size:12.5px}#bar button{min-height:42px;padding:0 16px;font-size:15px}#bar .tx{font-size:13px;padding:0 4px}#bar .rd{padding:0;width:50px}.rd .bd{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.up .lid{animation-duration:.01s}}
 </style></head><body><main>
-<section id="start"><div class="top"><h1><img src="logo.svg" alt="" width="40" height="40">Tieto10</h1><div id="teema" class="ch" role="group" aria-label="Ulkoasu"></div></div><p>Nosta luukku. Passaa ennen kuin onni kääntyy.</p>
-<button id="pal" hidden></button>
-<div id="mode" class="ch" role="group" aria-label="Miten pelataan"></div><p id="tapa" class="note"></p>
+<section id="start"><div id="top"><div class="top"><h1><img src="logo.svg" alt="" width="32" height="32">Tieto10</h1><button id="teema"></button></div>
+<div id="mode" role="group" aria-label="Miten pelataan"></div></div>
+<div class="w"><button id="pal" hidden></button>
+<p id="tapa" class="note"></p>
 <div id="one"><h2>Pelaajat tai joukkueet</h2><div id="names"></div><button id="add" class="tx">+ Lisää</button></div>
 <div id="many" hidden><h2><label for="me">Oma nimesi</label></h2><input id="me" class="f" maxlength="14" autocomplete="off" placeholder="Nimi">
 <h2><label for="jc" id="jl"></label></h2><input id="jc" class="f" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="jh"><p id="jh" class="note"></p><p id="nonet" class="note" hidden>Yhteispeli eri puhelimilla toimii, kun peli on omalla verkkosivullasi. Täällä voitte pelata yhdellä laitteella.</p></div>
@@ -82,7 +83,7 @@ ol{list-style:none;padding:0;margin:24px 0!important}ol li{display:flex;align-it
 <h2>Aiheet</h2><div id="th" class="ch"></div>
 </div>
 <details><summary>Näin pelataan</summary><ul><li>Vuorollasi nostat yhden luukun tai passaat.</li><li>Eri puhelimilla pelatessa jokainen nostaa omalla puhelimellaan, ja vuoro näkyy kaikilla.</li><li>Joskus vain osa luukuista on oikein. Nosta sellainen, jonka uskot oikeaksi.</li><li>Muulloin sano vastaus ääneen ennen nostoa. Muut merkitsevät, menikö se oikein.</li><li>Oikeasta saat pisteen. Väärästä menetät kierroksen pisteet ja putoat kierrokselta. Passaamalla pidät pisteesi.</li><li>Kierros päättyy, kun kaikki ovat passanneet tai pudonneet, tai oikeat luukut loppuvat.</li><li>Jos poistut vahingossa, paina Palaa peliin tai liity uudelleen samalla koodilla ja nimellä. Pisteesi säilyvät. Pelin luojan puhelimen pitää olla mukana.</li><li>Kun joku saavuttaa tavoitteen, eniten pisteitä kerännyt voittaa kierroksen päätteeksi.</li></ul></details>
-<div id="go"><button id="play">Aloita peli</button><button id="cont" class="tx" hidden>Jatka kesken jäänyttä</button></div></section>
+<div id="go"><button id="play">Aloita peli</button><button id="cont" class="tx" hidden>Jatka kesken jäänyttä</button></div></div></section>
 <section id="lobby" hidden></section>
 <section id="game" hidden><header><button id="quit" class="tx">Lopeta</button><span id="meta"></span><button id="undo" class="tx">Kumoa</button></header>
 <div id="ps"></div><div id="q"></div><div id="pile"></div><div id="bar" aria-live="polite"></div></section>
@@ -194,16 +195,18 @@ setInterval(()=>{const now=Date.now();if(!N)return;
 
 /* Näkymät */
 const seg=(id,k,o,v)=>{$(id).innerHTML=o.map(([x,l])=>`<button data-${k}="${x}" aria-pressed="${v==x}">${l}</button>`).join('')};
-function paint(){document.documentElement.classList.toggle('dark',theme=='tumma')}
+function paint(){const t=theme=='tumma',b=$('teema');document.documentElement.classList.toggle('dark',t);b.dataset.th=t?'vaalea':'tumma';b.setAttribute('aria-label',t?'Vaihda vaaleaan teemaan':'Vaihda tummaan teemaan');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(t?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>')+'</svg>';bar()}
+function bar(){document.querySelector('[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue($('start').hidden?'--bg':'--up').trim()}
 function lobby(){const H=N.role=='host',list=H?N.seats.map(s=>s.n):N.names;
  $('lobby').innerHTML=((H?!N.own:N.seen)?`<p class="note">Pelin koodi</p><div id="code" style="font-size:min(38px,calc((100vw - 40px)/${N.code.length*1.07}))">${esc(N.code)}</div><div id="qr"></div><p class="note">Kaverit avaavat saman sivun, valitsevat Liity peliin ja kirjoittavat koodin. Voitte myös skannata QR-koodin tai lähettää linkin.</p><div class="row jo"><button data-a="copy">Kopioi linkki</button></div>`:'')
  +`<h2>${N.up?'Pelaajat':'Yhdistetään…'}</h2>${list.map((n,i)=>`<div class="nm"><i style="background:${VARIT[i]}"></i><span>${esc(n)}</span><small>${i==N.me?'sinä':N.on[i]?'':'poissa'}</small>${H&&i?`<button data-kick="${i}" aria-label="Poista ${esc(n)}">✕</button>`:''}</div>`).join('')}
  <div id="go">${H?`<button data-a="go" ${N.on.filter(Boolean).length<2?'disabled style="opacity:.4"':''}>${N.on.filter(Boolean).length<2?'Odotetaan pelaajia':'Aloita peli'}</button>`:`<p class="note">${N.seen?esc(list[0]||'')+' aloittaa pelin, kun kaikki ovat mukana.':''}</p>`}<button class="tx" data-a="leave">Poistu</button></div>`;
  const q=$('qr');if(q)lib(QR).then(()=>{if(!q.isConnected||!N)return;const c=qrcode(0,'M');c.addData(link());c.make();q.innerHTML=c.createSvgTag({cellSize:4,margin:0,scalable:true})}).catch(()=>{})}
 function render(){if(N?.role=='host')cast();if(N?.role!='guest')nh=hist.length;
- if(!N)save('lk-game',S&&S.v=='game'?S:null);const v=N&&!S?'lobby':S?S.v:'start';for(const k of['start','lobby','game','end'])$(k).hidden=k!=v;
+ if(!N)save('lk-game',S&&S.v=='game'?S:null);const v=N&&!S?'lobby':S?S.v:'start';for(const k of['start','lobby','game','end'])$(k).hidden=k!=v;bar();
  if(v=='lobby')return lobby();
- if(v=='start'){const m=mode!='yksi',J=mode=='liity';seg('teema','th',[['vaalea','Vaalea'],['tumma','Tumma']],theme);seg('mode','m',[['yksi','Tällä laitteella'],['luo','Luo peli'],['liity','Liity peliin']],mode);
+ if(v=='start'){const m=mode!='yksi',J=mode=='liity';seg('mode','m',[['yksi','Tällä laitteella'],['luo','Luo peli'],['liity','Liity peliin']],mode);
   const r=!inClaude&&paluu();$('pal').hidden=!r;if(r)$('pal').textContent='Palaa peliin '+r.code;$('one').hidden=m;$('many').hidden=!m;$('nonet').hidden=!inClaude;$('tapa').textContent={yksi:'Kaikki pelaavat tällä laitteella, joka kiertää.',luo:'Kaverit liittyvät omilla puhelimillaan antamallasi koodilla.',liity:'Kaveri on jo luonut pelin ja antanut sinulle koodin.'}[mode];
   $('jl').textContent=J?'Pelin koodi':'Keksi pelille koodi';$('jc').placeholder=J?'Kaverin antama koodi':'esim. MÖKKI26';$('jh').textContent=J?'':'4–12 kirjainta tai numeroa. Jos jätät tyhjäksi, peli arpoo koodin.';$('jh').hidden=J;$('opts').hidden=J;
   $('play').textContent=J?'Liity peliin':m?'Luo peli':'Aloita peli';$('play').disabled=m&&inClaude;$('play').style.opacity=m&&inClaude?.4:1;$('cont').hidden=m||!old;
@@ -232,7 +235,7 @@ const btns={go(){N.seats=N.seats.filter((s,i)=>!i||s.conn);begin(N.seats.map(s=>
 addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  const back=k=>document.querySelector(`[data-${k}="${d[k]}"]`)?.focus();
  if(d.a)btns[d.a]?btns[d.a]():act(d.a);else if(d.s)act('lift',+d.s);
- else if(d.th){theme=d.th;save('kl-teema',theme);paint();render();back('th')}
+ else if(d.th){theme=d.th;save('kl-teema',theme);paint();render()}
  else if(d.m){mode=d.m;save('kl-tapa',mode);err();render();back('m')}
  else if(d.g){goal=+d.g;save('kl-goal',goal);render();back('g')}
  else if(d.t){const n=th.includes(d.t)?th.filter(t=>t!=d.t):[...th,d.t];if(n.length){th=n;save('kl-th',th);render();back('t')}}
